@@ -33,3 +33,76 @@ print(user.age)  # "not a number" - no validation!
 #Validation in action
 
 
+from pydantic import BaseModel
+
+
+class User(BaseModel):
+    name: str
+    age: int
+
+# String "25" becomes integer 25
+user = User(name="Alice", age="25") # It converts compatible types automatically:
+print(user.age)        # 25
+print(type(user.age))  # <class 'int'>
+
+
+
+
+#Required vs optional fields
+# flexibility
+from pydantic import BaseModel
+
+
+class User(BaseModel):
+    name: str              # Required
+    email: str             # Required
+    age: int | None = None # Optional (has default)
+
+# Works - age is optional
+user = User(name="Alice", email="alice@example.com")
+print(user.age)  # None
+
+# Also works - providing age
+user = User(name="Bob", email="bob@example.com", age=25)
+print(user.age)  # 25
+
+
+
+
+
+#Default values
+
+
+from pydantic import BaseModel
+
+
+class APIConfig(BaseModel):
+    api_key: str
+    model: str = "gpt-4"
+    max_tokens: int = 1000
+    temperature: float = 0.7
+
+# Only api_key is required
+config = APIConfig(api_key="sk-abc123")
+
+print(config.model)       # gpt-4
+print(config.max_tokens)  # 1000
+
+
+#Converting to JSON
+
+from pydantic import BaseModel
+
+
+class User(BaseModel):
+    name: str
+    email: str
+    age: int
+
+user = User(name="Alice", email="alice@example.com", age=30)
+
+# Convert to JSON string
+
+json_string = user.model_dump_json()
+print(json_string)
+# {"name":"Alice","email":"alice@example.com","age":30}

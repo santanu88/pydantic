@@ -185,3 +185,23 @@ weather = WeatherResponse.model_validate(api_data)
 print(f"Weather in {weather.city}: {weather.temperature}°C")
 print(f"Humidity: {weather.humidity}%")
 print(f"Conditions: {weather.description}")
+
+
+
+
+#Strict mode
+#By default, Pydantic coerces compatible types (like "25" to 25). If you want to disable this and require exact types, use strict mode:
+
+from pydantic import BaseModel, ConfigDict
+
+
+class StrictUser(BaseModel):
+    model_config = ConfigDict(strict=True)
+    
+    name: str
+    age: int
+
+# This will fail - no coercion allowed
+user1 = StrictUser(name="Alice", age="25")
+user2 = StrictUser(name="Alice", age=25)
+# ValidationError: Input should be a valid integer

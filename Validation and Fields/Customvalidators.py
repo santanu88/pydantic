@@ -15,3 +15,31 @@ user = User(username="AlineSmith")
 
 user = User(username="Aline Smith")
 print(user.username)  # alicesmith
+
+
+#Email validation
+from pydantic import BaseModel, EmailStr
+
+
+class User(BaseModel):
+    email: EmailStr  # Built-in email validation
+
+
+
+#URL validation
+
+from pydantic import BaseModel, HttpUrl
+
+
+class Link(BaseModel):
+    url: HttpUrl  # Must be valid HTTP/HTTPS URL
+
+
+
+#Constrained lists
+
+from pydantic import BaseModel, Field
+
+
+class Order(BaseModel):
+    items: list[str] = Field(min_length=1)  # At least one item

@@ -106,3 +106,53 @@ user = User(name="Alice", email="alice@example.com", age=30)
 json_string = user.model_dump_json()
 print(json_string)
 # {"name":"Alice","email":"alice@example.com","age":30}
+
+
+#Creating from a dictionary
+
+#so if wer get any response from an extaernal api and then wewany check it from our validation
+
+from pydantic import BaseModel
+
+
+class User(BaseModel):
+    name: str
+    email: str
+    age: int
+
+# Data from an API response
+data = {"name": "Alice", "email": "alice@example.com", "age": 30}
+
+# Option 1: Unpack the dict (simple, common)
+user = User(**data)
+
+# Option 2: Use model_validate (explicit, more options)
+user = User.model_validate(data)
+
+
+
+
+#Models as type hints
+
+
+from pydantic import BaseModel
+
+
+#type
+class User(BaseModel):
+    name: str
+    email: str
+
+def greet_user(user: User) -> str: #used here
+    return f"Hello, {user.name}!"
+
+def load_user(data: dict) -> User: # the function is expected to return a User object.
+    return User.model_validate(data) #checks the data with our pydantic valkidation
+
+# IDE knows 'user' is a User, autocomplete works
+user = load_user({"name": "Alice", "email": "alice@example.com"})
+
+
+message = greet_user(user)
+
+print(message)  # Hello, Alice!

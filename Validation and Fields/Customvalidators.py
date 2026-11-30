@@ -43,3 +43,16 @@ from pydantic import BaseModel, Field
 
 class Order(BaseModel):
     items: list[str] = Field(min_length=1)  # At least one item
+
+
+
+#JSON Schema generation
+
+from pydantic import BaseModel, Field
+
+
+class User(BaseModel):
+    name: str = Field(min_length=1, description="User's full name")
+    age: int = Field(ge=0, description="User's age in years")
+
+print(User.model_json_schema())

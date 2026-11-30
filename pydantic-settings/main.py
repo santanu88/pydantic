@@ -11,3 +11,22 @@ class Settings(BaseSettings):
 
 settings = Settings()#This is where Pydantic Settings reads the .env file, loads the values, validates them, and creates a settings object.
 print(settings.api_key)  # sk-abc123
+
+
+
+#Handling secrets
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    api_key: SecretStr
+    database_password: SecretStr
+
+settings = Settings()
+
+# Secrets are hidden when printed
+print(settings.api_key)  # **********
+
+# Access the actual value when needed
+actual_key = settings.api_key.get_secret_value()
